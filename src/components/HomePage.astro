@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from './layout/Navbar.astro';
+import Footer from './layout/Footer.astro';
+import ParticleBackground from './ui/ParticleBackground.astro';
+import Hero from './sections/Hero.astro';
+import AboutMe from './sections/AboutMe.astro';
+import Projects from './sections/Projects.astro';
+import Timeline from './sections/Timeline.astro';
+import TechStack from './sections/TechStack.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<BaseLayout title="Manel Pelarda — Game Developer & Full-Stack Developer" lang={lang}>
+  <!-- Particle canvas (fixed, z-0, pointer-events-none) -->
+  <ParticleBackground />
+
+  <!-- Sticky navbar -->
+  <Navbar lang={lang} />
+
+  <!-- Main content — relative z-10 so it sits above canvas -->
+  <main class="relative z-10">
+    <Hero lang={lang} />
+    <AboutMe lang={lang} />
+    <Projects lang={lang} />
+    <Timeline lang={lang} />
+    <TechStack lang={lang} />
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>

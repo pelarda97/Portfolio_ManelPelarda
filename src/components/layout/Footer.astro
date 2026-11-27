@@ -1,4 +1,11 @@
 ---
+import type { Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].footer;
+
 const socials = [
   {
     label: 'GitHub',
@@ -31,11 +38,10 @@ const socials = [
       <!-- Heading -->
       <div class="text-center">
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
-          ¿Hablamos?
+          {t.title}
         </h2>
         <p class="text-slate-400 text-sm max-w-sm">
-          Abierto a oportunidades en Web Dev y Game Dev.
-          Escríbeme y lo hablamos.
+          {t.text}
         </p>
       </div>
 
@@ -71,7 +77,7 @@ const socials = [
 
       <!-- Bottom line -->
       <p class="text-xs text-slate-600 font-mono">
-        © {new Date().getFullYear()} Manel Pelarda — Built with
+        © {new Date().getFullYear()} Manel Pelarda — {t.built}
         <span class="text-neon-cyan/70">Astro</span> +
         <span class="text-neon-purple/70">Tailwind CSS</span>
       </p>

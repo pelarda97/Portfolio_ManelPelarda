@@ -7,7 +7,7 @@ const projects = defineCollection({
     title:           z.string(),
     description:     z.string(),
     longDescription: z.string().optional(),
-    category:        z.enum(['web', 'games', 'fullstack']),
+    category:        z.enum(['web', 'games']),
     stack:           z.array(z.string()),
     github:          z.string().url().optional(),
     demo:            z.string().url().optional(),
@@ -17,6 +17,12 @@ const projects = defineCollection({
     status:          z.enum(['completed', 'in-progress', 'archived']).default('completed'),
     date:            z.coerce.date(),
     order:           z.number().optional(),
+    en:              z.object({
+      title:           z.string(),
+      description:     z.string(),
+      longDescription: z.string(),
+      demoLabel:       z.string(),
+    }).partial().optional(),
   }),
 });
 
@@ -37,6 +43,16 @@ const education = defineCollection({
     credential:  z.string().optional(),
     credentialUrl: z.string().url().optional(),
     order:       z.number(),
+    en:          z.object({
+      title:       z.string(),
+      institution: z.string(),
+      location:    z.string(),
+      startDate:   z.string(),
+      endDate:     z.string(),
+      description: z.string(),
+      skills:      z.array(z.string()),
+      credential:  z.string(),
+    }).partial().optional(),
   }),
 });
 

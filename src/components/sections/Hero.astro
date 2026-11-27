@@ -1,5 +1,13 @@
 ---
-import { profile } from '../../data/profile';
+import { getProfile } from '../../data/profile';
+import { cvPath, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].hero;
+const profile = getProfile(lang);
+const cvLabel = ui[lang].nav.cv;
 
 // ── Data ────────────────────────────────────────────────────────────────────
 const name        = profile.name;
@@ -12,7 +20,7 @@ const email        = profile.email;
 <section
   id="inicio"
   class="relative min-h-screen flex flex-col justify-center overflow-hidden"
-  aria-label="Presentación"
+  aria-label={t.aria}
 >
   <!-- Subtle radial glow behind content -->
   <div
@@ -34,7 +42,7 @@ const email        = profile.email;
       <div class="flex items-center gap-3 mb-6 reveal">
         <div class="h-px w-10 bg-neon-cyan/60"></div>
         <span class="font-mono text-xs text-neon-cyan tracking-widest uppercase">
-          Disponible para proyectos
+          {t.eyebrow}
         </span>
         <span class="inline-flex h-2 w-2 rounded-full bg-neon-green animate-pulse"></span>
       </div>
@@ -62,17 +70,17 @@ const email        = profile.email;
       <!-- CTA buttons -->
       <div class="cta-row reveal flex flex-wrap items-center gap-4 mb-16" style="animation-delay: 0.4s">
         <a href="#proyectos" class="btn-primary">
-          Ver Proyectos
+          {t.viewProjects}
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
           </svg>
         </a>
-        <a href="/cv" target="_blank" rel="noopener" class="btn-ghost">
+        <a href={cvPath(lang)} target="_blank" rel="noopener" class="btn-ghost">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
           </svg>
-          Descargar CV
+          {cvLabel}
         </a>
       </div>
 

@@ -10,6 +10,9 @@ featured: true
 status: "completed"
 date: 2025-09-25
 order: 1
+en:
+  description: "Web platform for in-depth video game reviews with real-time comments, a like system and built-in analytics."
+  longDescription: "SPA built with React 18 and TypeScript, with a fully managed Supabase backend (PostgreSQL + RLS + Realtime). Includes a decimal rating system with animated icons, genre filters, collapsible spoiler sections, real-time comments over WebSockets, likes/dislikes, page view tracking and automated CI/CD with Vercel."
 ---
 
 Proyecto principal con usuarios reales y métricas en producción. Diseñé y desarrollé en solitario toda la arquitectura: desde el modelo de datos en PostgreSQL con Row Level Security hasta la UI en React con componentes Radix UI. El sistema de reseñas admite HTML enriquecido, spoilers colapsables y secciones temáticas. CI/CD automatizado: cada push a `main` genera un deploy en Vercel en menos de 60 segundos.

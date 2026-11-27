@@ -1,23 +1,34 @@
 ---
+import { cvPath, homePath, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].nav;
+
 const navLinks = [
-  { href: '#sobre-mi',  label: 'Sobre mí'  },
-  { href: '#proyectos', label: 'Proyectos'  },
-  { href: '#formacion', label: 'Formación'  },
-  { href: '#stack',     label: 'Stack'      },
-  { href: '#contacto',  label: 'Contacto'   },
+  { href: '#sobre-mi',  label: t.about     },
+  { href: '#proyectos', label: t.projects  },
+  { href: '#formacion', label: t.education },
+  { href: '#stack',     label: t.stack     },
+  { href: '#contacto',  label: t.contact   },
 ];
+const langs = [
+  { code: 'es', href: homePath('es') },
+  { code: 'en', href: homePath('en') },
+] as const;
 ---
 
 <nav
   id="navbar"
   class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 no-print"
-  aria-label="Navegación principal"
+  aria-label={t.main}
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
 
       <!-- Logo / brand -->
-      <a href="#inicio" class="font-mono text-sm font-medium tracking-wider hover:text-white transition-colors duration-200" aria-label="Inicio">
+      <a href="#inicio" class="font-mono text-sm font-medium tracking-wider hover:text-white transition-colors duration-200" aria-label={t.home}>
         <span class="text-slate-500">&lt;</span><!--
         --><span class="text-neon-cyan">Manel</span><!--
         --><span class="text-slate-500">.dev /&gt;</span>
@@ -36,19 +47,35 @@ const navLinks = [
           </li>
         ))}
         <li>
+          <div class="lang-switch flex items-center gap-1 font-mono text-xs" role="group" aria-label={ui[lang].switchLabel}>
+            {langs.map((l, i) => (
+              <>
+                {i > 0 && <span class="text-slate-600">|</span>}
+                <a
+                  href={l.href}
+                  hreflang={l.code}
+                  lang={l.code}
+                  aria-current={l.code === lang ? 'true' : undefined}
+                  class={l.code === lang ? 'text-neon-cyan font-semibold' : 'text-slate-500 hover:text-white transition-colors'}
+                >{l.code.toUpperCase()}</a>
+              </>
+            ))}
+          </div>
+        </li>
+        <li>
           <a
-            href="/cv"
+            href={cvPath(lang)}
             target="_blank"
             rel="noopener"
             class="btn-ghost text-xs !px-4 !py-2"
-            aria-label="Descargar CV en PDF"
+            aria-label={t.cvAria}
           >
             <!-- Download icon -->
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
             </svg>
-            Descargar CV
+            {t.cv}
           </a>
         </li>
       </ul>
@@ -57,7 +84,7 @@ const navLinks = [
       <button
         id="mobile-menu-btn"
         class="md:hidden p-2 text-slate-400 hover:text-white transition-colors rounded-md hover:bg-dark-700"
-        aria-label="Abrir menú"
+        aria-label={t.openMenu}
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
@@ -76,7 +103,7 @@ const navLinks = [
     id="mobile-menu"
     class="hidden md:hidden border-t border-dark-600/60 bg-dark-900/95 backdrop-blur-lg"
     role="dialog"
-    aria-label="Menú móvil"
+    aria-label={t.mobileMenu}
   >
     <ul class="px-5 py-4 space-y-1" role="list">
       {navLinks.map(link => (
@@ -89,15 +116,29 @@ const navLinks = [
           </a>
         </li>
       ))}
-      <li class="pt-3 border-t border-dark-600/40">
+      <li class="pt-3 border-t border-dark-600/40 flex items-center gap-3">
         <a
-          href="/cv"
+          href={cvPath(lang)}
           target="_blank"
           rel="noopener"
-          class="btn-ghost w-full justify-center text-sm"
+          class="btn-ghost flex-1 justify-center text-sm"
         >
-          Descargar CV
+          {t.cv}
         </a>
+        <div class="flex items-center gap-2 font-mono text-sm">
+          {langs.map((l, i) => (
+            <>
+              {i > 0 && <span class="text-slate-600">|</span>}
+              <a
+                href={l.href}
+                hreflang={l.code}
+                lang={l.code}
+                aria-current={l.code === lang ? 'true' : undefined}
+                class={l.code === lang ? 'text-neon-cyan font-semibold' : 'text-slate-400'}
+              >{l.code.toUpperCase()}</a>
+            </>
+          ))}
+        </div>
       </li>
     </ul>
   </div>

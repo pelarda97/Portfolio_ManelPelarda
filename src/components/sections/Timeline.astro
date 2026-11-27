@@ -1,16 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
+import { localize, type Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].education;
 
 const allEducation = await getCollection('education');
-const education = allEducation.sort((a, b) => a.data.order - b.data.order);
+const education = allEducation
+  .map(e => ({ ...e, data: localize(e.data, lang) }))
+  .sort((a, b) => a.data.order - b.data.order);
 
-const typeLabel: Record<string, string> = {
-  degree:      'Grado',
-  course:      'Curso',
-  certification: 'Certificación',
-  bootcamp:    'Bootcamp',
-  'self-taught': 'Autoaprendizaje',
-};
+const typeLabel = t.types;
 
 const typeColor: Record<string, string> = {
   degree:        'text-neon-cyan  border-neon-cyan/30  bg-neon-cyan/10',
@@ -24,7 +26,7 @@ const typeColor: Record<string, string> = {
 <section
   id="formacion"
   class="py-24 relative"
-  aria-label="Formación y educación"
+  aria-label={t.aria}
 >
   <!-- Background accent -->
   <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -34,10 +36,10 @@ const typeColor: Record<string, string> = {
   <div class="section-container relative z-10">
     <!-- Header -->
     <div class="text-center mb-16 reveal">
-      <p class="font-mono text-xs text-neon-purple tracking-widest uppercase mb-3">Trayectoria</p>
-      <h2 class="section-title">Formación</h2>
+      <p class="font-mono text-xs text-neon-purple tracking-widest       uppercase mb-3">{t.label}</p>
+            <h2 class="section-title">{t.title}</h2>
       <p class="section-subtitle max-w-md mx-auto">
-        Aprendizaje continuo en desarrollo web y videojuegos.
+              {t.subtitle}
       </p>
     </div>
 
@@ -88,7 +90,7 @@ const typeColor: Record<string, string> = {
                     {item.data.startDate}
                     {(item.data.current || item.data.endDate) && (
                       <span class="block sm:inline">
-                        {item.data.current ? ' → Presente' : ` → ${item.data.endDate}`}
+                        {item.data.current ? ` → ${t.present}` : ` → ${item.data.endDate}`}
                       </span>
                     )}
                   </span>
@@ -139,7 +141,7 @@ const typeColor: Record<string, string> = {
                       rel="noopener noreferrer"
                       class="timeline-link text-xs text-neon-cyan/70 hover:text-neon-cyan font-mono transition-colors ml-auto"
                     >
-                      Ver programa →
+                      {t.program}
                     </a>
                   )}
                 </div>

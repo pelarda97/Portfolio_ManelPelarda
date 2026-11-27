@@ -2,19 +2,26 @@
 // Single source of truth used by both the portfolio sections and the /cv page,
 // so the CV always stays in sync with the site without duplicating content.
 
-export const profile = {
+import type { Lang } from '../i18n';
+
+const es = {
   name:        'Manel Pelarda',
-  roleMain:    'Full-Stack Developer',
-  roleAlt:     'Game Developer',
-  heroDescription: 'Desarrollador Full-Stack y Prompt Engineer autodidacta. Construyo aplicaciones web escalables y videojuegos con Unity. Calidad, pasión y mejora como principios.',
+  roleMain:    'Game Developer',
+  roleAlt:     'Full-Stack Developer',
+  heroDescription: 'Game Dev y Full-Stack autodidacta. Construyo aplicaciones web escalables y videojuegos con Unity. Calidad, pasión y mejora como principios.',
   email:       'pelardeveloper@gmail.com',
   linkedin:    'https://www.linkedin.com/in/manel-pelarda-011b263a4/',
   linkedinLabel: 'linkedin.com/in/manel-pelarda-011b263a4',
   github:      'https://github.com/pelarda97',
   githubLabel: 'github.com/pelarda97',
-  bio: `Soy Manel, desarrollador Full-Stack y Prompt Engineer autodidacta. Con formación sanitaria, decidí cambiar de sector y apostar por un mundo que me apasiona. Como primer proyecto, he publicado Juega Y Calla Reviews —plataforma de reseñas de videojuegos altamente responsiva y escalable, con comentarios y estadísticas en tiempo real. Paralelamente desarrollo un RPG táctico con combate por turnos y arquitectura Singleton, mientras trabajo en otros proyectos más pequeños para aprender nuevas tecnologías y habilidades. Me muevo entre React, TypeScript, Supabase Unity y C# con la mirada puesta en el Game Dev, la IA y la ciberseguridad. Busco experiencias en equipo donde seguir creciendo. Mi filosofía: calidad a precio justo, escalabilidad y trato directo.`,
+  // One entry per paragraph.
+  bio: [
+    'Antes de emprender mi camino hacia el código ya me fascinaba estar detrás de la pantalla. Desde que tengo uso de razón he sentido una curiosidad desmedida hacia las mecánicas de videojuegos y el funcionamiento de programas informáticos; no es difícil imaginar mi reacción eufórica al construir mis primeras mecánicas en proyectos personales. Disfruto jugando (y aprendiendo al jugar), leyendo sobre noticias de videojuegos y explorando de forma minuciosa los detalles de las nuevas tecnologías del mundo moderno. Construir, probar y validar es un flujo que me da energía, me reta y me ayuda a mejorar cada día. Un flujo en el que mi resiliencia (antes la llamaba testarudez) puede destacar.',
+    'Cambiar de sector desde mi formación sanitaria supuso reinventarme, asumir riesgos (y mucho vértigo) y comprender que nunca es tarde para un cambio de vida a pesar de las dificultades del sector, ya que una de las armas más poderosas contra el miedo es la ilusión. Y en esa ilusión estoy basando mi aprendizaje, mis proyectos personales y mi certeza de que terminaré construyendo una carrera alineada con mi pasión en un sector que me ha acompañado toda la vida.',
+    'A día de hoy busco dar mis primeros pasos dentro de un estudio o un equipo donde crecer, aportar y sumar desde el rol que sea necesario (ya sea en áreas técnicas, de desarrollo o más de soporte). Con disciplina, constancia, curiosidad, ganas de hacer las cosas bien y con cariño, sé que soy perfectamente capaz de ganarme mi sitio a base de trabajo y compromiso.',
+  ],
   stats: [
-    { value: '+10',  label: 'meses\nfreelance'         },
+    { value: '+12',  label: 'meses\nfreelance'         },
     { value: '2',    label: 'proyectos en\nproducción'  },
     { value: '5',    label: 'cursos\ncertificados'      },
     { value: '2',    label: 'proyectos en\ndesarrollo'   },
@@ -29,7 +36,44 @@ export const profile = {
     title:    'Disponible para oportunidades',
     subtitle: 'Remoto · Presencial · Abierto a reubicación',
   },
+  // `level` (1–5) drives the dots shown next to each language.
+  languages: [
+    { name: 'Español', detail: 'Nativo',                  level: 5 },
+    { name: 'Inglés',  detail: 'B2 certificado · fluido', level: 4 },
+    { name: 'Catalán', detail: 'Conversacional',          level: 3 },
+  ],
 };
+
+const en: typeof es = {
+  ...es,
+  heroDescription: 'Self-taught Game Dev and Full-Stack developer. I build scalable web applications and Unity games. Quality, passion and improvement as principles.',
+  bio: [
+    "Before I set out on my path into code, I was already fascinated by what happens behind the screen. For as long as I can remember I've felt an overwhelming curiosity about game mechanics and how software works; it's not hard to imagine my euphoric reaction when I built my first mechanics in personal projects. I enjoy playing (and learning while I play), reading video game news, and digging meticulously into the details of the new technologies of the modern world. Building, testing and validating is a flow that gives me energy, challenges me and helps me improve every day. A flow where my resilience (I used to call it stubbornness) can really shine.",
+    "Switching sectors from my healthcare background meant reinventing myself, taking risks (and feeling a lot of vertigo) and understanding that it's never too late for a life change despite the industry's difficulties, because one of the most powerful weapons against fear is enthusiasm. That enthusiasm is boosting my learning, my personal projects and my conviction that I will end up building a career aligned with my passion, in an industry that has been with me my whole life.",
+    "Today I'm looking to take my first steps inside a studio or team where I can grow, contribute and add value from whichever role is needed (technical, development or more support-oriented). With discipline, perseverance, curiosity and care, I know I'm fully capable of earning my place through hard work and commitment.",
+  ],
+  stats: [
+    { value: '+12', label: 'months\nfreelance'          },
+    { value: '2',   label: 'projects in\nproduction'    },
+    { value: '5',   label: 'certified\ncourses'         },
+    { value: '2',   label: 'projects in\ndevelopment'   },
+  ],
+  interests: es.interests.map((i, n) => ({
+    ...i,
+    label: ['Game Dev', 'AI & LLMs', 'Cybersecurity', 'Web Dev'][n],
+  })),
+  availability: {
+    title:    'Available for opportunities',
+    subtitle: 'Remote · On-site · Open to relocation',
+  },
+  languages: [
+    { name: 'Spanish', detail: 'Native',                    level: 5 },
+    { name: 'English', detail: 'B2 certified · fluent',     level: 4 },
+    { name: 'Catalan', detail: 'Conversational',            level: 3 },
+  ],
+};
+
+export const getProfile = (lang: Lang) => (lang === 'en' ? en : es);
 
 // ── Tech stack ────────────────────────────────────────────────────────────
 // To add a new skill: just add an entry to the relevant category array.
@@ -104,3 +148,18 @@ export const techStack = [
     ],
   },
 ];
+
+const enNames: Record<string, string> = {
+  'Herramientas & IA': 'Tools & AI',
+  'Diseño de juego':   'Game Design',
+  'Ciberseguridad':    'Cybersecurity',
+};
+
+export const getTechStack = (lang: Lang) =>
+  lang === 'es'
+    ? techStack
+    : techStack.map(cat => ({
+        ...cat,
+        label:  enNames[cat.label] ?? cat.label,
+        skills: cat.skills.map(s => ({ ...s, name: enNames[s.name] ?? s.name })),
+      }));

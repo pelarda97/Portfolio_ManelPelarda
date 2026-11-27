@@ -1,28 +1,31 @@
 ---
+import type { Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+
 interface Props {
   title:          string;
   description:    string;
-  category:       'web' | 'games' | 'fullstack';
+  category:       'web' | 'games';
   stack:          string[];
   github?:        string;
   demo?:          string;
   demoLabel?:     string;
   status:         'completed' | 'in-progress' | 'archived';
   featured?:      boolean;
+  lang:           Lang;
 }
 
-const { title, description, category, stack, github, demo, demoLabel, status, featured } = Astro.props;
+const { title, description, category, stack, github, demo, demoLabel, status, featured, lang } = Astro.props;
+const t = ui[lang].projects;
 
 const categoryLabel: Record<string, string> = {
-  web:      'Web',
-  games:    'Games',
-  fullstack: 'Full Stack',
+  web:      t.web,
+  games:    t.games,
 };
 
 const categoryColor: Record<string, string> = {
   web:      'text-neon-cyan  border-neon-cyan/40  bg-neon-cyan/10',
   games:    'text-neon-purple border-neon-purple/40 bg-neon-purple/10',
-  fullstack:'text-neon-blue  border-neon-blue/40  bg-neon-blue/10',
 };
 
 const statusDot: Record<string, string> = {
@@ -46,7 +49,7 @@ const statusDot: Record<string, string> = {
     </span>
     <div class="flex items-center gap-2">
       {featured && (
-        <span class="text-xs text-amber-400 font-medium">★ Destacado</span>
+        <span class="text-xs text-amber-400 font-medium">{t.featured}</span>
       )}
       <span class={`w-2 h-2 rounded-full ${statusDot[status]}`} title={status}></span>
     </div>
@@ -80,7 +83,7 @@ const statusDot: Record<string, string> = {
         target="_blank"
         rel="noopener noreferrer"
         class="btn-icon"
-        aria-label={`Repositorio GitHub de ${title}`}
+        aria-label={`${t.repoAria} ${title}`}
       >
         <!-- GitHub icon -->
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -95,7 +98,7 @@ const statusDot: Record<string, string> = {
         target="_blank"
         rel="noopener noreferrer"
         class="btn-icon hover:text-neon-cyan hover:border-neon-cyan/50"
-        aria-label={`${demoLabel ?? 'Demo'} de ${title}`}
+        aria-label={`${demoLabel ?? 'Demo'} ${t.demoOf} ${title}`}
       >
         <!-- External link icon -->
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

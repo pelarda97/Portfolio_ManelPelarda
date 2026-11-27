@@ -1,8 +1,14 @@
 ---
-import { techStack } from '../../data/profile';
+import { getTechStack } from '../../data/profile';
+import type { Lang } from '../../i18n';
+import { ui } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].stack;
 
 // To add a new skill: just add an entry to the relevant category array in src/data/profile.ts
-const categories = techStack;
+const categories = getTechStack(lang);
 
 // level: 1–5 dots
 ---
@@ -10,7 +16,7 @@ const categories = techStack;
 <section
   id="stack"
   class="py-24 relative"
-  aria-label="Stack técnico"
+  aria-label={t.aria}
 >
   <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
     <div class="absolute top-1/2 left-0 w-80 h-80 bg-neon-cyan/3 blur-[90px] rounded-full"></div>
@@ -19,10 +25,10 @@ const categories = techStack;
   <div class="section-container relative z-10">
     <!-- Header -->
     <div class="text-center mb-16 reveal">
-      <p class="font-mono text-xs text-amber-400 tracking-widest uppercase mb-3">Tecnologías</p>
-      <h2 class="section-title">Stack Técnico</h2>
+      <p class="font-mono text-xs text-amber-400 tracking-widest       uppercase mb-3">{t.label}</p>
+            <h2 class="section-title">{t.title}</h2>
       <p class="section-subtitle max-w-md mx-auto">
-        Herramientas con las que construyo a diario — tanto en la web como en el juego.
+              {t.subtitle}
       </p>
     </div>
 
@@ -51,7 +57,7 @@ const categories = techStack;
                   {skill.name}
                 </span>
                 <!-- Skill level dots -->
-                <div class="tech-skill-dots flex gap-1 shrink-0" aria-label={`Nivel ${skill.level} de 5`}>
+                <div class="tech-skill-dots flex gap-1 shrink-0" aria-label={t.level(skill.level)}>
                   {Array.from({ length: 5 }).map((_, di) => (
                     <span
                       class={`w-1.5 h-1.5 rounded-full transition-colors ${

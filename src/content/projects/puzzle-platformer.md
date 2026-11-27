@@ -11,6 +11,10 @@ order: 3
 github: "https://github.com/pelarda97/El_Circulo"
 demo: "https://play.google.com/store/apps/details?id=com.ManyObrasGames.ElCirculo&pcampaignid=web_share"
 demoLabel: "Google Play"
+en:
+  title: "El Círculo"
+  description: "Drinking card game developed in Unity for mobile (Android). 48-card Spanish deck laid out in an ellipse, turn-based flow and a circle-integrity system."
+  longDescription: "El Círculo is an offline mobile game for 2 to 12 players sharing the same physical device, made for parties and events. Players drag cards out of the elliptical circle and must follow the rule attached to each one. The signature mechanic is the circle-integrity system: if removing a card leaves a visible gap between the remaining ones, the player is penalized and the circle automatically rearranges into a smaller ellipse in random order. The project features a layered architecture with a GameManager Singleton, break detection based on physical world-space distances (not array indices), Fisher-Yates shuffling and a custom editor tool that generates the 48 ScriptableObjects automatically."
 ---
 
 Juego de cartas móvil para grupos de 2 a 12 personas que comparten un mismo dispositivo. Construido en Unity con arquitectura en capas (UI / Game Logic / Data), 48 cartas de la baraja española en disposición elíptica y un sistema propio de detección de rotura del círculo basado en distancias físicas en world space — más robusto y fiel a lo que el jugador ve en pantalla que cualquier solución basada en índices de array.
