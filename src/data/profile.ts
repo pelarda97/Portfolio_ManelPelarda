@@ -9,6 +9,7 @@ const es = {
   roleMain:    'Game Developer',
   roleAlt:     'Full-Stack Developer',
   heroDescription: 'Game Dev y Full-Stack autodidacta. Construyo aplicaciones web escalables y videojuegos con Unity. Calidad, pasión y mejora como principios.',
+  cvDescription: 'Game Dev y Full-Stack Developer. Construyo aplicaciones web escalables y videojuegos con Unity. Calidad, pasión y mejora como principios.',
   email:       'pelardeveloper@gmail.com',
   linkedin:    'https://www.linkedin.com/in/manel-pelarda-011b263a4/',
   linkedinLabel: 'linkedin.com/in/manel-pelarda-011b263a4',
@@ -47,6 +48,7 @@ const es = {
 const en: typeof es = {
   ...es,
   heroDescription: 'Self-taught Game Dev and Full-Stack developer. I build scalable web applications and Unity games. Quality, passion and improvement as principles.',
+  cvDescription: 'Game Dev and Full-Stack Developer. I build scalable web applications and Unity games. Quality, passion and improvement as principles.',
   bio: [
     "Before I set out on my path into code, I was already fascinated by what happens behind the screen. For as long as I can remember I've felt an overwhelming curiosity about game mechanics and how software works; it's not hard to imagine my euphoric reaction when I built my first mechanics in personal projects. I enjoy playing (and learning while I play), reading video game news, and digging meticulously into the details of the new technologies of the modern world. Building, testing and validating is a flow that gives me energy, challenges me and helps me improve every day. A flow where my resilience (I used to call it stubbornness) can really shine.",
     "Switching sectors from my healthcare background meant reinventing myself, taking risks (and feeling a lot of vertigo) and understanding that it's never too late for a life change despite the industry's difficulties, because one of the most powerful weapons against fear is enthusiasm. That enthusiasm is boosting my learning, my personal projects and my conviction that I will end up building a career aligned with my passion, in an industry that has been with me my whole life.",
